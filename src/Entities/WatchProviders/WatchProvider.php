@@ -8,7 +8,7 @@ class WatchProvider extends DataTransferObject
 {
     public function __construct(
         public int $display_priority,
-        public string $logo_path,
+        public ?string $logo_path,
         public string $provider_name,
         public int $provider_id,
     ) {}
