@@ -5,13 +5,9 @@ namespace Chiiya\Tmdb\Enumerators;
 class ImageFormat
 {
     final public const POSTER = 'poster';
-
     final public const BACKDROP = 'backdrop';
-
     final public const PROFILE = 'profile';
-
     final public const LOGO = 'logo';
-
     final public const STILL = 'still';
 
     public static function formats(): array

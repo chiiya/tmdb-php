@@ -5,6 +5,5 @@ namespace Chiiya\Tmdb\Enumerators;
 class TimeWindow
 {
     final public const DAY = 'day';
-
     final public const WEEK = 'week';
 }
