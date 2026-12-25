@@ -8,7 +8,7 @@ class MovieCastCredit extends AbstractMovie
 {
     public function __construct(
         public string $credit_id,
-        public string $character,
+        public ?string $character,
         public array $genre_ids,
         public int $order,
         ...$args,

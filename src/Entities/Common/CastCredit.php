@@ -10,7 +10,7 @@ class CastCredit extends AbstractPerson
     public function __construct(
         public string $credit_id,
 
-        public string $character,
+        public ?string $character,
 
         public int $order,
 
