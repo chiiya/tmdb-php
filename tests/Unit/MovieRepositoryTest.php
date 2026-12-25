@@ -3,6 +3,7 @@
 namespace Chiiya\Tmdb\Tests\Unit;
 
 use Chiiya\Tmdb\Entities\Movies\MovieDetails;
+use Chiiya\Tmdb\Entities\WatchProviders\WatchProvider;
 use Chiiya\Tmdb\Query\AppendToResponse;
 use Chiiya\Tmdb\Repositories\MovieRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
@@ -189,6 +190,9 @@ final class MovieRepositoryTest extends ApiTestCase
         $response = $this->repository->getWatchProviders(550);
         $this->assertSame('US', $response['US']->country);
         $this->assertSame('DIRECTV', $response['US']->flatrate[0]->provider_name);
+        $ads = array_merge(...array_column($response, 'ads'));
+        $this->assertNotEmpty($ads);
+        $this->assertContainsOnlyInstancesOf(WatchProvider::class, $ads);
     }
 
     public function test_latest_movie(): void

@@ -8,7 +8,7 @@ class CastRole extends DataTransferObject
 {
     public function __construct(
         public string $credit_id,
-        public string $character,
+        public ?string $character,
         public int $episode_count,
     ) {}
 }

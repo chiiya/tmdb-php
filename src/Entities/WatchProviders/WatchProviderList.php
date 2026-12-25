@@ -24,5 +24,13 @@ class WatchProviderList extends DataTransferObject
         /** @var list<WatchProvider> */
         #[Cast(ArrayCaster::class, WatchProvider::class)]
         public array $buy = [],
+
+        /** @var list<WatchProvider> */
+        #[Cast(ArrayCaster::class, WatchProvider::class)]
+        public array $free = [],
+
+        /** @var list<WatchProvider> */
+        #[Cast(ArrayCaster::class, WatchProvider::class)]
+        public array $ads = [],
     ) {}
 }

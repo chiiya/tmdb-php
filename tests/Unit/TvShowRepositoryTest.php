@@ -254,6 +254,21 @@ final class TvShowRepositoryTest extends ApiTestCase
     }
 
     #[Group('tv-shows')]
+    public function test_show_free_watch_providers(): void
+    {
+        $provider = ['display_priority' => 1, 'logo_path' => null, 'provider_name' => 'Kanopy', 'provider_id' => 191];
+        $this->guzzler->expects($this->once())
+            ->endpoint($this->url('tv/76479/watch/providers'), 'GET')
+            ->will(new Response(200, [], json_encode([
+                'results' => ['US' => ['link' => 'https://www.themoviedb.org', 'free' => [$provider]]],
+            ])));
+        $response = $this->repository->getWatchProviders(76_479);
+        $this->assertSame('Kanopy', $response['US']->free[0]->provider_name);
+        $this->assertNull($response['US']->free[0]->logo_path);
+        $this->assertSame([], $response['US']->ads);
+    }
+
+    #[Group('tv-shows')]
     public function test_latest_show(): void
     {
         $this->guzzler->expects($this->once())
