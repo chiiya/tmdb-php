@@ -14,6 +14,7 @@ class CombinedSearchResponse extends PaginatedResponse
         /** @var array<int, Movie|TvShow|Person> */
         #[Cast(MediaArrayCaster::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

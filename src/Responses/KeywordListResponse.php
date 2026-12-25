@@ -12,6 +12,7 @@ class KeywordListResponse extends PaginatedResponse
         /** @var array<int, Keyword> */
         #[Cast(ArrayCaster::class, Keyword::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

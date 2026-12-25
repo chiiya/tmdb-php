@@ -36,13 +36,13 @@ class PersonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/people/get-person-changes
      *
-     * @return Change[]
+     * @return list<Change>
      */
     public function getChanges(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("person/{$id}/changes", $parameters)['changes'] ?? [];
 
-        return array_map(fn (array $item) => Change::decode($item), $response);
+        return array_map(Change::decode(...), $response);
     }
 
     /**
@@ -99,13 +99,13 @@ class PersonRepository extends BaseRepository
      * @see https://developers.themoviedb.org/3/people/get-person-images
      * @see https://developers.themoviedb.org/3/getting-started/images
      *
-     * @return ProfileImage[]
+     * @return list<ProfileImage>
      */
     public function getImages(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("person/{$id}/images", $parameters)['profiles'] ?? [];
 
-        return array_map(fn (array $item) => ProfileImage::decode($item), $response);
+        return array_map(ProfileImage::decode(...), $response);
     }
 
     /**
@@ -125,13 +125,13 @@ class PersonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/people/get-person-translations
      *
-     * @return PersonTranslation[]
+     * @return list<PersonTranslation>
      */
     public function getTranslations(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("person/{$id}/translations", $parameters)['translations'] ?? [];
 
-        return array_map(fn (array $item) => PersonTranslation::decode($item), $response);
+        return array_map(PersonTranslation::decode(...), $response);
     }
 
     /**

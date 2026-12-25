@@ -10,8 +10,10 @@ class CollectionTranslationData extends DataTransferObject
 {
     public function __construct(
         public string $title,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $overview = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $homepage = null,
     ) {}

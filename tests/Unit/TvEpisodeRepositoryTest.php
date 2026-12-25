@@ -7,16 +7,16 @@ use Chiiya\Tmdb\Repositories\TvEpisodeRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class TvEpisodeRepositoryTest extends ApiTestCase
+final class TvEpisodeRepositoryTest extends ApiTestCase
 {
-    protected TvEpisodeRepository $repository;
+    private TvEpisodeRepository $repository;
 
     public function test_episode_details(): void
     {
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/details')));
-        $response = $this->repository->getEpisode(1399, 1, 2);
+        $response = $this->repository->getEpisode(1_399, 1, 2);
         $this->assertSame('The Kingsroad', $response->name);
         $this->assertSame('2011-04-24', $response->air_date->format('Y-m-d'));
         $this->assertSame('Director', $response->crew[0]->job);
@@ -32,7 +32,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
                 'GET',
             )
             ->will(new Response(200, [], $this->getMockResponse('episodes/appends')));
-        $response = $this->repository->getEpisode(1399, 1, 2, [
+        $response = $this->repository->getEpisode(1_399, 1, 2, [
             new AppendToResponse([
                 AppendToResponse::CREDITS,
                 AppendToResponse::EXTERNAL_IDS,
@@ -54,7 +54,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/episode/3661893/changes'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/changes')));
-        $response = $this->repository->getChanges(3661893);
+        $response = $this->repository->getChanges(3_661_893);
         $this->assertSame('name', $response[0]->key);
         $this->assertSame('Le trésor de Saint-Castin: légende ou réalité?', $response[0]->items[0]->value);
     }
@@ -64,7 +64,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2/credits'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/credits')));
-        $response = $this->repository->getCredits(1399, 1, 2);
+        $response = $this->repository->getCredits(1_399, 1, 2);
         $this->assertSame('Sean Bean', $response->cast[0]->name);
         $this->assertSame('Timothy Van Patten', $response->crew[0]->name);
         $this->assertSame('Sarita Piotrowski', $response->guest_stars[0]->name);
@@ -75,7 +75,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2/external_ids'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/external_ids')));
-        $response = $this->repository->getExternalIds(1399, 1, 2);
+        $response = $this->repository->getExternalIds(1_399, 1, 2);
         $this->assertSame('tt1668746', $response->imdb_id);
     }
 
@@ -84,7 +84,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2/images'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/images')));
-        $response = $this->repository->getImages(1399, 1, 2);
+        $response = $this->repository->getImages(1_399, 1, 2);
         $this->assertSame('/icjOgl5F9DhysOEo6Six2Qfwcu2.jpg', $response[0]->file_path);
     }
 
@@ -93,7 +93,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2/translations'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/translations')));
-        $response = $this->repository->getTranslations(1399, 1, 2);
+        $response = $this->repository->getTranslations(1_399, 1, 2);
         $this->assertSame('Der Königsweg', $response[1]->data->name);
     }
 
@@ -102,7 +102,7 @@ class TvEpisodeRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/season/1/episode/2/videos'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('episodes/videos')));
-        $response = $this->repository->getVideos(1399, 1, 2);
+        $response = $this->repository->getVideos(1_399, 1, 2);
         $this->assertSame('YouTube', $response[0]->site);
         $this->assertSame('kPrW3Swrp4E', $response[0]->key);
         $this->assertSame('Clip', $response[0]->type);

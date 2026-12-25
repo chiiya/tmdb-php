@@ -6,9 +6,9 @@ use Chiiya\Tmdb\Repositories\WatchProviderRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class WatchProviderRepositoryTest extends ApiTestCase
+final class WatchProviderRepositoryTest extends ApiTestCase
 {
-    protected WatchProviderRepository $repository;
+    private WatchProviderRepository $repository;
 
     public function test_available_regions(): void
     {

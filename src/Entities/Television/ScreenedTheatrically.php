@@ -10,7 +10,9 @@ class ScreenedTheatrically extends DataTransferObject
     public function __construct(
         #[Map(from: 'id')]
         public int $episode_id,
+
         public int $episode_number,
+
         public int $season_number,
     ) {}
 }

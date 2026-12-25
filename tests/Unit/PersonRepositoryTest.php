@@ -14,9 +14,9 @@ use Chiiya\Tmdb\Repositories\PersonRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class PersonRepositoryTest extends ApiTestCase
+final class PersonRepositoryTest extends ApiTestCase
 {
-    protected PersonRepository $repository;
+    private PersonRepository $repository;
 
     public function test_get_person(): void
     {
@@ -69,7 +69,7 @@ class PersonRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('person/1378658/changes'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('people/changes')));
-        $response = $this->repository->getChanges(1378658);
+        $response = $this->repository->getChanges(1_378_658);
         $this->assertSame('gender', $response[0]->key);
         $this->assertSame(2, $response[0]->items[0]->value);
         $this->assertSame(0, $response[0]->items[0]->original_value);

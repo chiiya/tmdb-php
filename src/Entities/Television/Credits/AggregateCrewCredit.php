@@ -10,12 +10,17 @@ class AggregateCrewCredit extends AbstractPerson
 {
     public function __construct(
         public int $id,
+
         public string $department,
+
         public int $total_episode_count,
+
         /** @var array<int, CrewJob> */
         #[Cast(ArrayCaster::class, CrewJob::class)]
         public array $jobs = [],
+
         public ?string $original_name = null,
+
         ...$args,
     ) {
         parent::__construct(...$args);

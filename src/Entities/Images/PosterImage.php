@@ -15,6 +15,7 @@ class PosterImage extends Image
         #[Cast(NullableStringCaster::class)]
         #[Map(from: 'iso_639_1')]
         public ?string $language = null,
+
         ...$args,
     ) {
         parent::__construct(...$args);

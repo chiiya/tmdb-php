@@ -58,13 +58,13 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-tv-alternative-titles
      *
-     * @return AlternativeTitle[]
+     * @return list<AlternativeTitle>
      */
     public function getAlternativeTitles(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/alternative_titles", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => AlternativeTitle::decode($item), $response);
+        return array_map(AlternativeTitle::decode(...), $response);
     }
 
     /**
@@ -75,13 +75,13 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-tv-changes
      *
-     * @return Change[]
+     * @return list<Change>
      */
     public function getChanges(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/changes", $parameters)['changes'] ?? [];
 
-        return array_map(fn (array $item) => Change::decode($item), $response);
+        return array_map(Change::decode(...), $response);
     }
 
     /**
@@ -95,7 +95,7 @@ class TvShowRepository extends BaseRepository
     {
         $response = $this->client->get("tv/{$id}/content_ratings", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => ContentRating::decode($item), $response);
+        return array_map(ContentRating::decode(...), $response);
     }
 
     /**
@@ -121,7 +121,7 @@ class TvShowRepository extends BaseRepository
     {
         $response = $this->client->get("tv/{$id}/episode_groups", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => EpisodeGroupList::decode($item), $response);
+        return array_map(EpisodeGroupList::decode(...), $response);
     }
 
     /**
@@ -159,7 +159,7 @@ class TvShowRepository extends BaseRepository
     {
         $response = $this->client->get("tv/{$id}/keywords", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => Keyword::decode($item), $response);
+        return array_map(Keyword::decode(...), $response);
     }
 
     /**
@@ -191,13 +191,13 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-screened-theatrically
      *
-     * @return ScreenedTheatrically[]
+     * @return list<ScreenedTheatrically>
      */
     public function getScreenedTheatrically(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/screened_theatrically", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => ScreenedTheatrically::decode($item), $response);
+        return array_map(ScreenedTheatrically::decode(...), $response);
     }
 
     /**
@@ -217,13 +217,13 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-tv-translations
      *
-     * @return TelevisionTranslation[]
+     * @return list<TelevisionTranslation>
      */
     public function getTranslations(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/translations", $parameters)['translations'] ?? [];
 
-        return array_map(fn (array $item) => TelevisionTranslation::decode($item), $response);
+        return array_map(TelevisionTranslation::decode(...), $response);
     }
 
     /**
@@ -231,13 +231,13 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-tv-videos
      *
-     * @return Video[]
+     * @return list<Video>
      */
     public function getVideos(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/videos", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => Video::decode($item), $response);
+        return array_map(Video::decode(...), $response);
     }
 
     /**
@@ -256,7 +256,7 @@ class TvShowRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv/get-tv-watch-providers
      *
-     * @return WatchProviderList[]
+     * @return array<string, WatchProviderList>
      */
     public function getWatchProviders(int|string $id, array $parameters = []): array
     {

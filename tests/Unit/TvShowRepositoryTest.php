@@ -9,9 +9,9 @@ use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\Group;
 
-class TvShowRepositoryTest extends ApiTestCase
+final class TvShowRepositoryTest extends ApiTestCase
 {
-    protected TvShowRepository $repository;
+    private TvShowRepository $repository;
 
     #[Group('tv-shows')]
     public function test_show_details(): void
@@ -19,7 +19,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/details')));
-        $response = $this->repository->getTvShow(76479);
+        $response = $this->repository->getTvShow(76_479);
         $this->assertSame('Eric Kripke', $response->created_by[0]->name);
         $this->assertSame('Sci-Fi & Fantasy', $response->genres[0]->name);
         $this->assertSame('Glorious Five Year Plan', $response->last_episode_to_air->name);
@@ -30,7 +30,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->assertSame('Specials', $response->seasons[0]->name);
         $this->assertSame('English', $response->spoken_languages[0]->name);
         $this->assertSame('2019-07-25', $response->first_air_date->format('Y-m-d'));
-        $this->assertSame(2019, $response->release_year);
+        $this->assertSame(2_019, $response->release_year);
     }
 
     #[Group('tv-shows')]
@@ -85,7 +85,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/aggregate_credits'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/aggregate_credits')));
-        $response = $this->repository->getAggregateCredits(76479);
+        $response = $this->repository->getAggregateCredits(76_479);
         $this->assertSame('Karl Urban', $response->cast[0]->name);
         $this->assertSame('Arvinder Greywal', $response->crew[0]->name);
     }
@@ -96,7 +96,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/alternative_titles'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/alternative_titles')));
-        $response = $this->repository->getAlternativeTitles(76479);
+        $response = $this->repository->getAlternativeTitles(76_479);
         $this->assertSame('BG', $response[0]->country);
         $this->assertSame('Момчетата', $response[0]->title);
     }
@@ -107,7 +107,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/99161/changes'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/changes')));
-        $response = $this->repository->getChanges(99161);
+        $response = $this->repository->getChanges(99_161);
         $this->assertSame('tvdb_id', $response[0]->key);
         $this->assertSame('375980', $response[0]->items[0]->value);
     }
@@ -118,7 +118,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/content_ratings'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/content_ratings')));
-        $response = $this->repository->getContentRatings(76479);
+        $response = $this->repository->getContentRatings(76_479);
         $this->assertSame('US', $response[0]->country);
         $this->assertSame('TV-MA', $response[0]->rating);
     }
@@ -129,7 +129,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/credits'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/credits')));
-        $response = $this->repository->getCredits(76479);
+        $response = $this->repository->getCredits(76_479);
         $this->assertSame('Karl Urban', $response->cast[0]->name);
         $this->assertSame('Paul Grellong', $response->crew[0]->name);
     }
@@ -140,7 +140,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/37854/episode_groups'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/episode_groups')));
-        $response = $this->repository->getEpisodeGroups(37854);
+        $response = $this->repository->getEpisodeGroups(37_854);
         $this->assertSame('Netflix Seasons', $response[1]->name);
         $this->assertSame('Netflix', $response[1]->network->name);
     }
@@ -151,7 +151,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/external_ids'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/external_ids')));
-        $response = $this->repository->getExternalIds(76479);
+        $response = $this->repository->getExternalIds(76_479);
         $this->assertSame('tt1190634', $response->imdb_id);
     }
 
@@ -161,7 +161,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/images'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/images')));
-        $response = $this->repository->getImages(76479);
+        $response = $this->repository->getImages(76_479);
         $this->assertSame('/stiQsL31rO4uSksWWSUBU5EdKon.jpg', $response->backdrops[0]->file_path);
         $this->assertSame('/5xR4n0PW6vDABfvHlN2l9UWKJgB.png', $response->logos[0]->file_path);
         $this->assertSame('/stTEycfG9928HYGEISBFaG1ngjM.jpg', $response->posters[0]->file_path);
@@ -173,7 +173,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/keywords'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/keywords')));
-        $response = $this->repository->getKeywords(76479);
+        $response = $this->repository->getKeywords(76_479);
         $this->assertSame('superhero', $response[0]->name);
     }
 
@@ -183,7 +183,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/recommendations'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/recommendations')));
-        $response = $this->repository->getRecommendations(76479);
+        $response = $this->repository->getRecommendations(76_479);
         $this->assertSame('The Mandalorian', $response->results[0]->name);
     }
 
@@ -193,7 +193,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/1399/reviews'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/reviews')));
-        $response = $this->repository->getReviews(1399);
+        $response = $this->repository->getReviews(1_399);
         $this->assertStringStartsWith('I started watching when it came out', $response->results[0]->content);
         $this->assertSame('johndoe', $response->results[0]->author);
     }
@@ -204,8 +204,8 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/68716/screened_theatrically'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/screened_theatrically')));
-        $response = $this->repository->getScreenedTheatrically(68716);
-        $this->assertSame(1279700, $response[0]->episode_id);
+        $response = $this->repository->getScreenedTheatrically(68_716);
+        $this->assertSame(1_279_700, $response[0]->episode_id);
     }
 
     #[Group('tv-shows')]
@@ -214,7 +214,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/similar'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/similar')));
-        $response = $this->repository->getSimilar(76479);
+        $response = $this->repository->getSimilar(76_479);
         $this->assertSame('The Incredible Hulk', $response->results[0]->name);
     }
 
@@ -224,7 +224,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/translations'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/translations')));
-        $response = $this->repository->getTranslations(76479);
+        $response = $this->repository->getTranslations(76_479);
         $this->assertSame('German', $response[1]->english_name);
         $this->assertStringStartsWith('Eine ehrfurchtslose Interpretation dessen', $response[1]->data->overview);
     }
@@ -235,7 +235,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/videos'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/videos')));
-        $response = $this->repository->getVideos(76479);
+        $response = $this->repository->getVideos(76_479);
         $this->assertSame('YouTube', $response[0]->site);
         $this->assertSame('tcrNsIaQkb4', $response[0]->key);
         $this->assertSame('Trailer', $response[0]->type);
@@ -247,7 +247,7 @@ class TvShowRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('tv/76479/watch/providers'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('shows/watch_providers')));
-        $response = $this->repository->getWatchProviders(76479);
+        $response = $this->repository->getWatchProviders(76_479);
         $this->assertSame('Apple iTunes', $response['AU']->buy[1]->provider_name);
         $this->assertSame('Amazon Prime Video', $response['AU']->flatrate[0]->provider_name);
         $this->assertSame('AU', $response['AU']->country);
@@ -315,7 +315,7 @@ class TvShowRepositoryTest extends ApiTestCase
             ->endpoint($this->url('tv/76479?append_to_response='.$appends), 'GET')
             ->will(new Response(200, [], $this->getMockResponse($mock)));
 
-        return $this->repository->getTvShow(76479, [new AppendToResponse($relations)]);
+        return $this->repository->getTvShow(76_479, [new AppendToResponse($relations)]);
     }
 
     protected function setUp(): void

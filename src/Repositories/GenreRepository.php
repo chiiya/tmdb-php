@@ -11,13 +11,13 @@ class GenreRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/genres/get-movie-list
      *
-     * @return Genre[]
+     * @return list<Genre>
      */
     public function getMovieGenres(array $parameters = []): array
     {
         $response = $this->client->get('genre/movie/list', $parameters)['genres'];
 
-        return array_map(fn (array $item) => Genre::decode($item), $response);
+        return array_map(Genre::decode(...), $response);
     }
 
     /**
@@ -25,12 +25,12 @@ class GenreRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/genres/get-tv-list
      *
-     * @return Genre[]
+     * @return list<Genre>
      */
     public function getTvGenres(array $parameters = []): array
     {
         $response = $this->client->get('genre/tv/list', $parameters)['genres'];
 
-        return array_map(fn (array $item) => Genre::decode($item), $response);
+        return array_map(Genre::decode(...), $response);
     }
 }

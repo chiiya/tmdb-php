@@ -12,6 +12,7 @@ class PersonListResponse extends PaginatedResponse
         /** @var array<int, Person> */
         #[Cast(ArrayCaster::class, Person::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

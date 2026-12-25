@@ -49,13 +49,13 @@ class TvSeasonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-seasons/get-tv-season-changes
      *
-     * @return Change[]
+     * @return list<Change>
      */
     public function getChanges(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/season/{$id}/changes", $parameters)['changes'] ?? [];
 
-        return array_map(fn (array $item) => Change::decode($item), $response);
+        return array_map(Change::decode(...), $response);
     }
 
     /**
@@ -87,13 +87,13 @@ class TvSeasonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-seasons/get-tv-season-images
      *
-     * @return PosterImage[]
+     * @return list<PosterImage>
      */
     public function getImages(int|string $id, int $season, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/season/{$season}/images", $parameters)['posters'] ?? [];
 
-        return array_map(fn (array $item) => PosterImage::decode($item), $response);
+        return array_map(PosterImage::decode(...), $response);
     }
 
     /**
@@ -101,13 +101,13 @@ class TvSeasonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-seasons/get-tv-season-translations
      *
-     * @return TelevisionTranslation[]
+     * @return list<TelevisionTranslation>
      */
     public function getTranslations(int|string $id, int $season, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/season/{$season}/translations", $parameters)['translations'] ?? [];
 
-        return array_map(fn (array $item) => TelevisionTranslation::decode($item), $response);
+        return array_map(TelevisionTranslation::decode(...), $response);
     }
 
     /**
@@ -115,12 +115,12 @@ class TvSeasonRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-seasons/get-tv-season-videos
      *
-     * @return Video[]
+     * @return list<Video>
      */
     public function getVideos(int|string $id, int $season, array $parameters = []): array
     {
         $response = $this->client->get("tv/{$id}/season/{$season}/videos", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => Video::decode($item), $response);
+        return array_map(Video::decode(...), $response);
     }
 }

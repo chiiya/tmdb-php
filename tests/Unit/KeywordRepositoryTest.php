@@ -6,9 +6,9 @@ use Chiiya\Tmdb\Repositories\KeywordRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class KeywordRepositoryTest extends ApiTestCase
+final class KeywordRepositoryTest extends ApiTestCase
 {
-    protected KeywordRepository $repository;
+    private KeywordRepository $repository;
 
     public function test_get_keyword(): void
     {

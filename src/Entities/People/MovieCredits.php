@@ -9,10 +9,11 @@ use Antwerpes\DataTransferObject\DataTransferObject;
 class MovieCredits extends DataTransferObject
 {
     public function __construct(
-        /** @var MovieCastCredit[] */
+        /** @var list<MovieCastCredit> */
         #[Cast(ArrayCaster::class, MovieCastCredit::class)]
         public array $cast = [],
-        /** @var MovieCrewCredit[] */
+
+        /** @var list<MovieCrewCredit> */
         #[Cast(ArrayCaster::class, MovieCrewCredit::class)]
         public array $crew = [],
     ) {}

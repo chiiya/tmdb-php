@@ -16,6 +16,7 @@ class TaggedImagesResponse extends PaginatedResponse
         /** @var array<int, PosterImage|BackdropImage|LogoImage|ProfileImage|StillImage> */
         #[Cast(ImagesArrayCaster::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

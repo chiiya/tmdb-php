@@ -10,7 +10,8 @@ class Change extends DataTransferObject
 {
     public function __construct(
         public string $key,
-        /** @var ChangeItem[] */
+
+        /** @var list<ChangeItem> */
         #[Cast(ArrayCaster::class, itemType: ChangeItem::class)]
         public array $items = [],
     ) {}

@@ -8,9 +8,9 @@ use Chiiya\Tmdb\Repositories\CreditRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class CreditRepositoryTest extends ApiTestCase
+final class CreditRepositoryTest extends ApiTestCase
 {
-    protected CreditRepository $repository;
+    private CreditRepository $repository;
 
     public function test_movie_credit(): void
     {

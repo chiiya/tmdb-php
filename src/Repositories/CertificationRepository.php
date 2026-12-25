@@ -39,7 +39,10 @@ class CertificationRepository extends BaseRepository
         $items = [];
 
         foreach ($results as $country => $certifications) {
-            $items[$country] = CertificationList::decode(['country' => $country, 'certifications' => $certifications]);
+            $items[$country] = CertificationList::decode([
+                'country' => $country,
+                'certifications' => $certifications,
+            ]);
         }
 
         return $items;

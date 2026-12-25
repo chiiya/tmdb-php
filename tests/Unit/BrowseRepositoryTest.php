@@ -11,9 +11,9 @@ use Chiiya\Tmdb\Repositories\BrowseRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class BrowseRepositoryTest extends ApiTestCase
+final class BrowseRepositoryTest extends ApiTestCase
 {
-    protected BrowseRepository $repository;
+    private BrowseRepository $repository;
 
     public function test_find_by_id(): void
     {

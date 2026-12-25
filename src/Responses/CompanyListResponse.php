@@ -12,6 +12,7 @@ class CompanyListResponse extends PaginatedResponse
         /** @var array<int, Company> */
         #[Cast(ArrayCaster::class, Company::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

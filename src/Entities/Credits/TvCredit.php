@@ -14,9 +14,11 @@ class TvCredit extends TvShow
         /** @var array<int, TvSeason> */
         #[Cast(ArrayCaster::class, TvSeason::class)]
         public array $seasons = [],
+
         /** @var array<int, TvEpisode> */
         #[Cast(ArrayCaster::class, TvEpisode::class)]
         public array $episodes = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

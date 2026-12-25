@@ -8,9 +8,9 @@ use Chiiya\Tmdb\Repositories\SearchRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class SearchRepositoryTest extends ApiTestCase
+final class SearchRepositoryTest extends ApiTestCase
 {
-    protected SearchRepository $repository;
+    private SearchRepository $repository;
 
     public function test_search_companies(): void
     {

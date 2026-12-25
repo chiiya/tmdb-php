@@ -6,9 +6,9 @@ use Chiiya\Tmdb\Repositories\GenreRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class GenreRepositoryTest extends ApiTestCase
+final class GenreRepositoryTest extends ApiTestCase
 {
-    protected GenreRepository $repository;
+    private GenreRepository $repository;
 
     public function test_movie_genres(): void
     {

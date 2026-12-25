@@ -10,6 +10,7 @@ class Timezone extends DataTransferObject
     public function __construct(
         #[Map(from: 'iso_3166_1')]
         public string $country,
+
         public array $zones,
     ) {}
 }

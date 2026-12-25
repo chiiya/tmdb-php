@@ -44,13 +44,13 @@ class MovieRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/movies/get-movie-alternative-titles
      *
-     * @return AlternativeTitle[]
+     * @return list<AlternativeTitle>
      */
     public function getAlternativeTitles(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("movie/{$id}/alternative_titles", $parameters)['titles'] ?? [];
 
-        return array_map(fn (array $item) => AlternativeTitle::decode($item), $response);
+        return array_map(AlternativeTitle::decode(...), $response);
     }
 
     /**
@@ -61,13 +61,13 @@ class MovieRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/movies/get-movie-changes
      *
-     * @return Change[]
+     * @return list<Change>
      */
     public function getChanges(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("movie/{$id}/changes", $parameters)['changes'] ?? [];
 
-        return array_map(fn (array $item) => Change::decode($item), $response);
+        return array_map(Change::decode(...), $response);
     }
 
     /**
@@ -117,7 +117,7 @@ class MovieRepository extends BaseRepository
     {
         $response = $this->client->get("movie/{$id}/keywords", $parameters)['keywords'] ?? [];
 
-        return array_map(fn (array $item) => Keyword::decode($item), $response);
+        return array_map(Keyword::decode(...), $response);
     }
 
     /**
@@ -186,13 +186,13 @@ class MovieRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/movies/get-movie-translations
      *
-     * @return MovieTranslation[]
+     * @return list<MovieTranslation>
      */
     public function getTranslations(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("movie/{$id}/translations", $parameters)['translations'] ?? [];
 
-        return array_map(fn (array $item) => MovieTranslation::decode($item), $response);
+        return array_map(MovieTranslation::decode(...), $response);
     }
 
     /**
@@ -200,13 +200,13 @@ class MovieRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/movies/get-movie-videos
      *
-     * @return Video[]
+     * @return list<Video>
      */
     public function getVideos(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("movie/{$id}/videos", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => Video::decode($item), $response);
+        return array_map(Video::decode(...), $response);
     }
 
     /**
@@ -225,7 +225,7 @@ class MovieRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/movies/get-latest-movie
      *
-     * @return WatchProviderList[]
+     * @return array<string, WatchProviderList>
      */
     public function getWatchProviders(int|string $id, array $parameters = []): array
     {

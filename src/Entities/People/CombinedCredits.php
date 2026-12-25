@@ -12,6 +12,7 @@ class CombinedCredits extends DataTransferObject
         /** @var array<int, MovieCastCredit|TvCastCredit> */
         #[Cast(CreditsArrayCaster::class, 'cast')]
         public array $cast = [],
+
         /** @var array<int, MovieCrewCredit|TvCrewCredit> */
         #[Cast(CreditsArrayCaster::class, 'crew')]
         public array $crew = [],

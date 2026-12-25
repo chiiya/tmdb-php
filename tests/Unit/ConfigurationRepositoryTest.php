@@ -6,9 +6,9 @@ use Chiiya\Tmdb\Repositories\ConfigurationRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class ConfigurationRepositoryTest extends ApiTestCase
+final class ConfigurationRepositoryTest extends ApiTestCase
 {
-    protected ConfigurationRepository $repository;
+    private ConfigurationRepository $repository;
 
     public function test_api_configuration(): void
     {

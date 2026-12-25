@@ -12,16 +12,25 @@ class Video extends DataTransferObject
 {
     public function __construct(
         public string $id,
+
         #[Map(from: 'iso_639_1')]
         public string $language,
+
         #[Map(from: 'iso_3166_1')]
         public string $country,
+
         public string $name,
+
         public string $key,
+
         public string $site,
+
         public int $size,
+
         public string $type,
+
         public bool $official,
+
         #[Cast(DateTimeCaster::class)]
         public DateTimeImmutable $published_at,
     ) {}

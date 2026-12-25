@@ -12,13 +12,15 @@ use Chiiya\Tmdb\Entities\Images\PosterImage;
 class ImagesResponse extends DataTransferObject
 {
     public function __construct(
-        /** @var BackdropImage[] */
+        /** @var list<BackdropImage> */
         #[Cast(ArrayCaster::class, BackdropImage::class)]
         public array $backdrops = [],
-        /** @var PosterImage[] */
+
+        /** @var list<PosterImage> */
         #[Cast(ArrayCaster::class, PosterImage::class)]
         public array $posters = [],
-        /** @var LogoImage[] */
+
+        /** @var list<LogoImage> */
         #[Cast(ArrayCaster::class, LogoImage::class)]
         public array $logos = [],
     ) {}

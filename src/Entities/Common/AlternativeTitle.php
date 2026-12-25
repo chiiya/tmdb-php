@@ -13,8 +13,10 @@ class AlternativeTitle extends DataTransferObject
         #[Cast(NullableStringCaster::class)]
         #[Map(from: 'iso_3166_1')]
         public ?string $country = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $title = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $type = null,
     ) {}

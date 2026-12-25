@@ -10,7 +10,7 @@ class DateTimeCaster implements CastsProperty
 {
     public function __construct(
         protected array $types,
-        private ?string $format = null,
+        private readonly ?string $format = null,
     ) {}
 
     public function unserialize(mixed $value): ?DateTimeImmutable

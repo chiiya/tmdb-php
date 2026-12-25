@@ -9,10 +9,11 @@ use Antwerpes\DataTransferObject\DataTransferObject;
 class AggregateCredits extends DataTransferObject
 {
     public function __construct(
-        /** @var AggregateCastCredit[] */
+        /** @var list<AggregateCastCredit> */
         #[Cast(ArrayCaster::class, AggregateCastCredit::class)]
         public array $cast = [],
-        /** @var AggregateCrewCredit[] */
+
+        /** @var list<AggregateCrewCredit> */
         #[Cast(ArrayCaster::class, AggregateCrewCredit::class)]
         public array $crew = [],
     ) {}

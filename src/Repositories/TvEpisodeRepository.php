@@ -33,13 +33,13 @@ class TvEpisodeRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-episodes/get-tv-episode-changes
      *
-     * @return Change[]
+     * @return list<Change>
      */
     public function getChanges(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("tv/episode/{$id}/changes", $parameters)['changes'] ?? [];
 
-        return array_map(fn (array $item) => Change::decode($item), $response);
+        return array_map(Change::decode(...), $response);
     }
 
     /**
@@ -71,7 +71,7 @@ class TvEpisodeRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-episodes/get-tv-episode-images
      *
-     * @return StillImage[]
+     * @return list<StillImage>
      */
     public function getImages(int|string $id, int $season, int $episode, array $parameters = []): array
     {
@@ -80,7 +80,7 @@ class TvEpisodeRepository extends BaseRepository
             $parameters,
         )['stills'] ?? [];
 
-        return array_map(fn (array $item) => StillImage::decode($item), $response);
+        return array_map(StillImage::decode(...), $response);
     }
 
     /**
@@ -88,7 +88,7 @@ class TvEpisodeRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-episodes/get-tv-episode-translations
      *
-     * @return TelevisionTranslation[]
+     * @return list<TelevisionTranslation>
      */
     public function getTranslations(int|string $id, int $season, int $episode, array $parameters = []): array
     {
@@ -97,7 +97,7 @@ class TvEpisodeRepository extends BaseRepository
             $parameters,
         )['translations'] ?? [];
 
-        return array_map(fn (array $item) => TelevisionTranslation::decode($item), $response);
+        return array_map(TelevisionTranslation::decode(...), $response);
     }
 
     /**
@@ -105,7 +105,7 @@ class TvEpisodeRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/tv-episodes/get-tv-episode-videos
      *
-     * @return Video[]
+     * @return list<Video>
      */
     public function getVideos(int|string $id, int $season, int $episode, array $parameters = []): array
     {
@@ -114,7 +114,7 @@ class TvEpisodeRepository extends BaseRepository
             $parameters,
         )['results'] ?? [];
 
-        return array_map(fn (array $item) => Video::decode($item), $response);
+        return array_map(Video::decode(...), $response);
     }
 
     /**

@@ -16,7 +16,7 @@ class ResponseHelper
             && array_key_exists('media', $response['results'][0])
             && array_key_exists('media_type', $response['results'][0])
         ) {
-            $response['results'] = array_map(function (array $result) {
+            $response['results'] = array_map(function (array $result): array {
                 $result['media']['media_type'] = $result['media_type'];
 
                 return $result;

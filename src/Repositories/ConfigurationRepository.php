@@ -41,13 +41,13 @@ class ConfigurationRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/configuration/get-countries
      *
-     * @return Country[]
+     * @return list<Country>
      */
     public function getCountries(array $parameters = []): array
     {
         $response = $this->client->get('configuration/countries', $parameters);
 
-        return array_map(fn (array $item) => Country::decode($item), $response);
+        return array_map(Country::decode(...), $response);
     }
 
     /**
@@ -55,13 +55,13 @@ class ConfigurationRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/configuration/get-jobs
      *
-     * @return Job[]
+     * @return list<Job>
      */
     public function getJobs(array $parameters = []): array
     {
         $response = $this->client->get('configuration/jobs', $parameters);
 
-        return array_map(fn (array $item) => Job::decode($item), $response);
+        return array_map(Job::decode(...), $response);
     }
 
     /**
@@ -69,13 +69,13 @@ class ConfigurationRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/configuration/get-languages
      *
-     * @return Language[]
+     * @return list<Language>
      */
     public function getLanguages(array $parameters = []): array
     {
         $response = $this->client->get('configuration/languages', $parameters);
 
-        return array_map(fn (array $item) => Language::decode($item), $response);
+        return array_map(Language::decode(...), $response);
     }
 
     /**
@@ -92,7 +92,7 @@ class ConfigurationRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/configuration/get-primary-translations
      *
-     * @return string[]
+     * @return list<string>
      */
     public function getPrimaryTranslations(array $parameters = []): array
     {
@@ -104,12 +104,12 @@ class ConfigurationRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/configuration/get-timezones
      *
-     * @return Timezone[]
+     * @return list<Timezone>
      */
     public function getTimezones(array $parameters = []): array
     {
         $response = $this->client->get('configuration/timezones', $parameters);
 
-        return array_map(fn (array $item) => Timezone::decode($item), $response);
+        return array_map(Timezone::decode(...), $response);
     }
 }

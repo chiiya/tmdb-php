@@ -12,6 +12,7 @@ class TvShowListResponse extends PaginatedResponse
         /** @var array<int, TvShow> */
         #[Cast(ArrayCaster::class, TvShow::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);
