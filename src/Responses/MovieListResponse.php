@@ -12,6 +12,7 @@ class MovieListResponse extends PaginatedResponse
         /** @var array<int, Movie> */
         #[Cast(ArrayCaster::class, Movie::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

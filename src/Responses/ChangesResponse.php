@@ -9,9 +9,10 @@ use Chiiya\Tmdb\Entities\ChangedEntity;
 class ChangesResponse extends PaginatedResponse
 {
     public function __construct(
-        /** @var ChangedEntity[] */
+        /** @var list<ChangedEntity> */
         #[Cast(ArrayCaster::class, ChangedEntity::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

@@ -10,11 +10,15 @@ class MovieTranslationData extends DataTransferObject
 {
     public function __construct(
         public string $title,
+
         public ?int $runtime = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $overview = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $homepage = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $tagline = null,
     ) {}

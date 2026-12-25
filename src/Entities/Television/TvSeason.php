@@ -14,17 +14,24 @@ class TvSeason extends DataTransferObject
 {
     public function __construct(
         public int $id,
+
         public int $season_number,
+
         public ?int $episode_count = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $poster_path = null,
+
         #[Cast(DateTimeCaster::class)]
         public ?DateTimeImmutable $air_date = null,
-        #[Map(from: 'air_date')]
+
         #[Cast(ReleaseYearCaster::class)]
+        #[Map(from: 'air_date')]
         public ?int $release_year = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $name = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $overview = null,
     ) {}

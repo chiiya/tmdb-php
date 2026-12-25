@@ -10,6 +10,7 @@ class AlternativeName extends DataTransferObject
 {
     public function __construct(
         public string $name,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $type = null,
     ) {}

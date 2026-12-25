@@ -12,6 +12,7 @@ class ReleaseDatePeriod extends DataTransferObject
     public function __construct(
         #[Cast(DateTimeCaster::class, 'Y-m-d')]
         public DateTimeImmutable $minimum,
+
         #[Cast(DateTimeCaster::class, 'Y-m-d')]
         public DateTimeImmutable $maximum,
     ) {}

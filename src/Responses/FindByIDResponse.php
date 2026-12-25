@@ -17,15 +17,19 @@ class FindByIDResponse extends DataTransferObject
         /** @var array<int, Movie> */
         #[Cast(ArrayCaster::class, Movie::class)]
         public array $movie_results = [],
+
         /** @var array<int, Person> */
         #[Cast(ArrayCaster::class, Person::class)]
         public array $person_results = [],
+
         /** @var array<int, TvShow> */
         #[Cast(ArrayCaster::class, TvShow::class)]
         public array $tv_results = [],
+
         /** @var array<int, TvEpisode> */
         #[Cast(ArrayCaster::class, TvEpisode::class)]
         public array $tv_episode_results = [],
+
         /** @var array<int, TvSeason> */
         #[Cast(ArrayCaster::class, TvSeason::class)]
         public array $tv_season_results = [],

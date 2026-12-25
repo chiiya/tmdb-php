@@ -11,12 +11,15 @@ class TvEpisode extends AbstractEpisode
 {
     public function __construct(
         public ?int $runtime = null,
+
         /** @var array<int, CrewCredit> */
         #[Cast(ArrayCaster::class, CrewCredit::class)]
         public array $crew = [],
+
         /** @var array<int, CastCredit> */
         #[Cast(ArrayCaster::class, CastCredit::class)]
         public array $guest_stars = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

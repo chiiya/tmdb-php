@@ -10,7 +10,8 @@ class CertificationList extends DataTransferObject
 {
     public function __construct(
         public string $country,
-        /** @var Certification[] */
+
+        /** @var list<Certification> */
         #[Cast(ArrayCaster::class, itemType: Certification::class)]
         public array $certifications = [],
     ) {}

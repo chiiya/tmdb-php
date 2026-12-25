@@ -10,7 +10,9 @@ class Language extends DataTransferObject
     public function __construct(
         #[Map(from: 'iso_639_1')]
         public string $language,
+
         public string $english_name,
+
         public string $name,
     ) {}
 }

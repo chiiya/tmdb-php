@@ -14,19 +14,25 @@ class CompanyDetails extends Company
     public function __construct(
         #[Cast(NullableStringCaster::class)]
         public ?string $description = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $headquarters = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $homepage = null,
+
         public ?Company $parent_company = null,
-        /** @var AlternativeName[] */
+
+        /** @var list<AlternativeName> */
         #[Cast(ArrayCaster::class, AlternativeName::class)]
         #[Map(from: 'alternative_names.results')]
         public ?array $alternative_names = [],
-        /** @var LogoImage[] */
+
+        /** @var list<LogoImage> */
         #[Cast(ArrayCaster::class, LogoImage::class)]
         #[Map(from: 'images.logos')]
         public ?array $logos = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

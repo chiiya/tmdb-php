@@ -41,25 +41,27 @@ class Client implements ClientInterface
 
         // Handle rate-limiting
         $stack->push(
-            Middleware::retry(function ($retries, RequestInterface $request, ?ResponseInterface $response = null) {
-                if ($retries >= 5) {
+            Middleware::retry(
+                function ($retries, RequestInterface $request, ?ResponseInterface $response = null): bool {
+                    if ($retries >= 5) {
+                        return false;
+                    }
+
+                    if ($response instanceof ResponseInterface) {
+                        if ($response->getStatusCode() >= 500) {
+                            return true;
+                        }
+
+                        if ($response->getStatusCode() === 429) {
+                            sleep(((int) $response->getHeaderLine('retry-after')) ?: 1);
+
+                            return true;
+                        }
+                    }
+
                     return false;
-                }
-
-                if ($response instanceof ResponseInterface) {
-                    if ($response->getStatusCode() >= 500) {
-                        return true;
-                    }
-
-                    if ($response->getStatusCode() === 429) {
-                        sleep(((int) $response->getHeaderLine('retry-after')) ?: 1);
-
-                        return true;
-                    }
-                }
-
-                return false;
-            }),
+                },
+            ),
         );
 
         return ['handler' => $stack];

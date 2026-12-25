@@ -12,7 +12,8 @@ class ReleaseDateList extends DataTransferObject
     public function __construct(
         #[Map(from: 'iso_3166_1')]
         public string $country,
-        /** @var ReleaseDate[] */
+
+        /** @var list<ReleaseDate> */
         #[Cast(ArrayCaster::class, ReleaseDate::class)]
         public array $release_dates = [],
     ) {}

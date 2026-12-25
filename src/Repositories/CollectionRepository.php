@@ -37,12 +37,12 @@ class CollectionRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/collections/get-collection-translations
      *
-     * @return CollectionTranslation[]
+     * @return list<CollectionTranslation>
      */
     public function getTranslations(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("collection/{$id}/translations", $parameters)['translations'];
 
-        return array_map(fn (array $item) => CollectionTranslation::decode($item), $response);
+        return array_map(CollectionTranslation::decode(...), $response);
     }
 }

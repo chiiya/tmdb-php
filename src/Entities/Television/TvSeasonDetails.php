@@ -15,23 +15,30 @@ class TvSeasonDetails extends TvSeason
 {
     public function __construct(
         public ?AggregateCredits $aggregate_credits = null,
+
         public ?Credits $credits = null,
+
         public ?ExternalIds $external_ids = null,
+
         /** @var array<int, TvEpisode> */
         #[Cast(ArrayCaster::class, TvEpisode::class)]
         public array $episodes = [],
+
         /** @var array<int, PosterImage>|null */
         #[Cast(ArrayCaster::class, PosterImage::class)]
         #[Map(from: 'images.posters')]
         public array $posters = [],
+
         /** @var array<int, TelevisionTranslation>|null */
         #[Cast(ArrayCaster::class, TelevisionTranslation::class)]
         #[Map(from: 'translations.translations')]
         public array $translations = [],
+
         /** @var array<int, Video>|null */
         #[Cast(ArrayCaster::class, Video::class)]
         #[Map(from: 'videos.results')]
         public array $videos = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

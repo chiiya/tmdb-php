@@ -15,22 +15,32 @@ abstract class AbstractEpisode extends DataTransferObject
 {
     public function __construct(
         public int $id,
+
         public int $episode_number,
+
         public int $season_number,
+
         public int $vote_count,
+
         #[Cast(DateTimeCaster::class)]
         public ?DateTimeImmutable $air_date = null,
-        #[Map(from: 'first_air_date')]
+
         #[Cast(ReleaseYearCaster::class)]
+        #[Map(from: 'first_air_date')]
         public ?int $release_year = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $name = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $overview = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $production_code = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $still_path = null,
+
         #[Cast(NullableFloatCaster::class)]
         public ?float $vote_average = null,
     ) {}

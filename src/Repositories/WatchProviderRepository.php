@@ -12,13 +12,13 @@ class WatchProviderRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/watch-providers/get-available-regions
      *
-     * @return Country[]
+     * @return list<Country>
      */
     public function getAvailableRegions(array $parameters = []): array
     {
         $response = $this->client->get('watch/providers/regions', $parameters)['results'];
 
-        return array_map(fn (array $item) => Country::decode($item), $response);
+        return array_map(Country::decode(...), $response);
     }
 
     /**
@@ -27,13 +27,13 @@ class WatchProviderRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/watch-providers/get-movie-providers
      *
-     * @return WatchProvider[]
+     * @return list<WatchProvider>
      */
     public function getMovieProviders(array $parameters = []): array
     {
         $response = $this->client->get('watch/providers/movie', $parameters)['results'];
 
-        return array_map(fn (array $item) => WatchProvider::decode($item), $response);
+        return array_map(WatchProvider::decode(...), $response);
     }
 
     /**
@@ -42,12 +42,12 @@ class WatchProviderRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/watch-providers/get-tv-providers
      *
-     * @return WatchProvider[]
+     * @return list<WatchProvider>
      */
     public function getTvProviders(array $parameters = []): array
     {
         $response = $this->client->get('watch/providers/tv', $parameters)['results'];
 
-        return array_map(fn (array $item) => WatchProvider::decode($item), $response);
+        return array_map(WatchProvider::decode(...), $response);
     }
 }

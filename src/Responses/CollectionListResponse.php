@@ -9,9 +9,10 @@ use Chiiya\Tmdb\Entities\Search\CollectionResult;
 class CollectionListResponse extends PaginatedResponse
 {
     public function __construct(
-        /** @var CollectionResult[] $results */
+        /** @var list<CollectionResult> $results */
         #[Cast(ArrayCaster::class, CollectionResult::class)]
         public array $results = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

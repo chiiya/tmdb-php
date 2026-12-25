@@ -11,16 +11,23 @@ abstract class Media extends DataTransferObject
 {
     public function __construct(
         public int $id,
+
         public int $vote_count,
+
         public string $original_language,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $backdrop_path = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $overview = null,
+
         #[Cast(NullableFloatCaster::class)]
         public ?float $popularity = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $poster_path = null,
+
         #[Cast(NullableFloatCaster::class)]
         public ?float $vote_average = null,
     ) {}

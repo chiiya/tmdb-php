@@ -12,9 +12,11 @@ class Person extends AbstractPerson
 {
     public function __construct(
         public int $id,
+
         /** @var array<int, Movie|TvShow> */
         #[Cast(MediaArrayCaster::class)]
         public array $known_for = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

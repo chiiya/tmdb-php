@@ -15,24 +15,32 @@ class CollectionDetails extends DataTransferObject
 {
     public function __construct(
         public int $id,
+
         public string $name,
+
         public string $overview,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $poster_path = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $backdrop_path = null,
-        /** @var Movie[] */
+
+        /** @var list<Movie> */
         #[Cast(ArrayCaster::class, itemType: Movie::class)]
         public array $parts = [],
-        /** @var PosterImage[] */
+
+        /** @var list<PosterImage> */
         #[Cast(ArrayCaster::class, itemType: PosterImage::class)]
         #[Map(from: 'images.posters')]
         public array $posters = [],
-        /** @var BackdropImage[] */
+
+        /** @var list<BackdropImage> */
         #[Cast(ArrayCaster::class, itemType: BackdropImage::class)]
         #[Map(from: 'images.backdrops')]
         public array $backdrops = [],
-        /** @var CollectionTranslation[] */
+
+        /** @var list<CollectionTranslation> */
         #[Cast(ArrayCaster::class, itemType: CollectionTranslation::class)]
         #[Map(from: 'translations.translations')]
         public array $translations = [],

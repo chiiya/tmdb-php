@@ -6,9 +6,9 @@ use Chiiya\Tmdb\Repositories\ReviewRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class ReviewRepositoryTest extends ApiTestCase
+final class ReviewRepositoryTest extends ApiTestCase
 {
-    protected ReviewRepository $repository;
+    private ReviewRepository $repository;
 
     public function test_get_review(): void
     {

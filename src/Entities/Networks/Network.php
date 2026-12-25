@@ -10,8 +10,11 @@ class Network extends DataTransferObject
 {
     public function __construct(
         public int $id,
+
         public string $name,
+
         public string $origin_country,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $logo_path = null,
     ) {}

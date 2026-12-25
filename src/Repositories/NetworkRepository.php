@@ -25,13 +25,13 @@ class NetworkRepository extends BaseRepository
      *
      * @see https://developers.themoviedb.org/3/networks/get-network-alternative-names
      *
-     * @return AlternativeName[]
+     * @return list<AlternativeName>
      */
     public function getAlternativeNames(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("network/{$id}/alternative_names", $parameters)['results'] ?? [];
 
-        return array_map(fn (array $item) => AlternativeName::decode($item), $response);
+        return array_map(AlternativeName::decode(...), $response);
     }
 
     /**
@@ -46,12 +46,12 @@ class NetworkRepository extends BaseRepository
      * @see https://developers.themoviedb.org/3/networks/get-network-images
      * @see https://developers.themoviedb.org/3/getting-started/images
      *
-     * @return LogoImage[]
+     * @return list<LogoImage>
      */
     public function getImages(int|string $id, array $parameters = []): array
     {
         $response = $this->client->get("network/{$id}/images", $parameters)['logos'] ?? [];
 
-        return array_map(fn (array $item) => LogoImage::decode($item), $response);
+        return array_map(LogoImage::decode(...), $response);
     }
 }

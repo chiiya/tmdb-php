@@ -10,14 +10,18 @@ class WatchProviderList extends DataTransferObject
 {
     public function __construct(
         public string $country,
+
         public string $link,
-        /** @var WatchProvider[] */
+
+        /** @var list<WatchProvider> */
         #[Cast(ArrayCaster::class, WatchProvider::class)]
         public array $flatrate = [],
-        /** @var WatchProvider[] */
+
+        /** @var list<WatchProvider> */
         #[Cast(ArrayCaster::class, WatchProvider::class)]
         public array $rent = [],
-        /** @var WatchProvider[] */
+
+        /** @var list<WatchProvider> */
         #[Cast(ArrayCaster::class, WatchProvider::class)]
         public array $buy = [],
     ) {}

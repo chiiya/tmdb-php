@@ -7,9 +7,9 @@ use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\Group;
 
-class CertificationRepositoryTest extends ApiTestCase
+final class CertificationRepositoryTest extends ApiTestCase
 {
-    protected CertificationRepository $repository;
+    private CertificationRepository $repository;
 
     #[Group('certifications')]
     public function test_movie_certifications(): void

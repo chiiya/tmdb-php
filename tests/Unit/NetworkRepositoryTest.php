@@ -7,9 +7,9 @@ use Chiiya\Tmdb\Repositories\NetworkRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class NetworkRepositoryTest extends ApiTestCase
+final class NetworkRepositoryTest extends ApiTestCase
 {
-    protected NetworkRepository $repository;
+    private NetworkRepository $repository;
 
     public function test_get_network(): void
     {

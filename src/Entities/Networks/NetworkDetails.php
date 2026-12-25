@@ -14,16 +14,20 @@ class NetworkDetails extends Network
     public function __construct(
         #[Cast(NullableStringCaster::class)]
         public ?string $headquarters = null,
+
         #[Cast(NullableStringCaster::class)]
         public ?string $homepage = null,
-        /** @var AlternativeName[] */
+
+        /** @var list<AlternativeName> */
         #[Cast(ArrayCaster::class, AlternativeName::class)]
         #[Map(from: 'alternative_names.results')]
         public array $alternative_names = [],
-        /** @var LogoImage[]|null */
+
+        /** @var list<LogoImage>|null */
         #[Cast(ArrayCaster::class, LogoImage::class)]
         #[Map(from: 'images.logos')]
         public array $logos = [],
+
         ...$args,
     ) {
         parent::__construct(...$args);

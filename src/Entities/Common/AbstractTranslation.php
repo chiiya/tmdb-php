@@ -10,9 +10,12 @@ abstract class AbstractTranslation extends DataTransferObject
     public function __construct(
         #[Map(from: 'iso_3166_1')]
         public string $country,
+
         #[Map(from: 'iso_639_1')]
         public string $language,
+
         public string $name,
+
         public string $english_name,
     ) {}
 }

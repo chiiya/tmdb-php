@@ -8,9 +8,9 @@ use Chiiya\Tmdb\Repositories\MovieRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class MovieRepositoryTest extends ApiTestCase
+final class MovieRepositoryTest extends ApiTestCase
 {
-    protected MovieRepository $repository;
+    private MovieRepository $repository;
 
     public function test_get_movie(): void
     {
@@ -79,7 +79,7 @@ class MovieRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('movie/982046/changes'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('movies/changes')));
-        $response = $this->repository->getChanges(982046);
+        $response = $this->repository->getChanges(982_046);
         $this->assertSame('production_countries', $response[0]->key);
         $this->assertSame('US', $response[0]->items[0]->value);
         $this->assertSame('62953f8d5507e9009af534c7', $response[1]->items[0]->value['credit_id']);
@@ -166,7 +166,7 @@ class MovieRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('movie/526896/translations'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('movies/translations')));
-        $response = $this->repository->getTranslations(526896);
+        $response = $this->repository->getTranslations(526_896);
         $this->assertSame('Eine neue Marvel-Legende wird geboren.', $response[0]->data->tagline);
     }
 
@@ -218,7 +218,7 @@ class MovieRepositoryTest extends ApiTestCase
             ->endpoint($this->url('movie/popular'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('movies/popular')));
         $response = $this->repository->getPopular();
-        $this->assertSame(33718, $response->total_pages);
+        $this->assertSame(33_718, $response->total_pages);
         $this->assertSame('Morbius', $response->results[0]->title);
     }
 

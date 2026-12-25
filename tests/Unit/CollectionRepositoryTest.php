@@ -8,9 +8,9 @@ use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\Group;
 
-class CollectionRepositoryTest extends ApiTestCase
+final class CollectionRepositoryTest extends ApiTestCase
 {
-    protected CollectionRepository $repository;
+    private CollectionRepository $repository;
 
     #[Group('collections')]
     public function test_get_collection(): void

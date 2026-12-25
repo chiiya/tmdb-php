@@ -12,6 +12,7 @@ class ReviewsResponse extends PaginatedResponse
         /** @var array<int, Review> */
         #[Cast(ArrayCaster::class, Review::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

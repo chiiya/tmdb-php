@@ -7,16 +7,16 @@ use Chiiya\Tmdb\Repositories\CompanyRepository;
 use Chiiya\Tmdb\Tests\ApiTestCase;
 use GuzzleHttp\Psr7\Response;
 
-class CompanyRepositoryTest extends ApiTestCase
+final class CompanyRepositoryTest extends ApiTestCase
 {
-    protected CompanyRepository $repository;
+    private CompanyRepository $repository;
 
     public function test_get_company(): void
     {
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('company/3268'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('companies/details')));
-        $response = $this->repository->getCompany(3268);
+        $response = $this->repository->getCompany(3_268);
         $this->assertSame('HBO', $response->name);
     }
 
@@ -25,7 +25,7 @@ class CompanyRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('company/3268?append_to_response=images,alternative_names'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('companies/appends')));
-        $response = $this->repository->getCompany(3268, [
+        $response = $this->repository->getCompany(3_268, [
             new AppendToResponse([AppendToResponse::IMAGES, AppendToResponse::ALTERNATIVE_NAMES]),
         ]);
         $this->assertSame('HBO', $response->name);
@@ -38,7 +38,7 @@ class CompanyRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('company/3268/images'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('companies/images')));
-        $response = $this->repository->getImages(3268);
+        $response = $this->repository->getImages(3_268);
         $this->assertSame('/tuomPhY2UtuPTqqFnKMVHvSb724.png', $response[0]->file_path);
     }
 
@@ -47,7 +47,7 @@ class CompanyRepositoryTest extends ApiTestCase
         $this->guzzler->expects($this->once())
             ->endpoint($this->url('company/3268/alternative_names'), 'GET')
             ->will(new Response(200, [], $this->getMockResponse('companies/alternative_names')));
-        $response = $this->repository->getAlternativeNames(3268);
+        $response = $this->repository->getAlternativeNames(3_268);
         $this->assertSame('Home Box Office', $response[0]->name);
     }
 

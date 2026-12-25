@@ -16,12 +16,18 @@ class Image extends DataTransferObject implements Stringable
 
     public function __construct(
         public float $aspect_ratio,
+
         public string $file_path,
+
         public int $height,
+
         public int $width,
+
         public int $vote_count,
+
         #[Cast(NullableFloatCaster::class)]
         public float $vote_average,
+
         #[Cast(MediaCaster::class)]
         public Movie|TvShow|null $media,
     ) {}

@@ -9,9 +9,10 @@ use Chiiya\Tmdb\Entities\Movies\Movie;
 class KeywordMoviesResponse extends PaginatedResponse
 {
     public function __construct(
-        /** @var Movie[] */
+        /** @var list<Movie> */
         #[Cast(ArrayCaster::class, Movie::class)]
         public array $results,
+
         ...$args,
     ) {
         parent::__construct(...$args);

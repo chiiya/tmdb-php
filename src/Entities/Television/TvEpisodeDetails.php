@@ -17,16 +17,21 @@ class TvEpisodeDetails extends TvEpisode
         #[Cast(ArrayCaster::class, Video::class)]
         #[Map(from: 'videos.results')]
         public array $videos = [],
+
         /** @var array<int, TelevisionTranslation> */
         #[Cast(ArrayCaster::class, TelevisionTranslation::class)]
         #[Map(from: 'translations.translations')]
         public array $translations = [],
+
         /** @var array<int, StillImage> */
         #[Cast(ArrayCaster::class, StillImage::class)]
         #[Map(from: 'images.stills')]
         public array $stills = [],
+
         public ?ExternalIds $external_ids = null,
+
         public ?Credits $credits = null,
+
         ...$args,
     ) {
         parent::__construct(...$args);

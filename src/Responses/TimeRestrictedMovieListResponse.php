@@ -13,7 +13,9 @@ class TimeRestrictedMovieListResponse extends PaginatedResponse
         /** @var array<int, Movie> */
         #[Cast(ArrayCaster::class, Movie::class)]
         public array $results,
+
         public ReleaseDatePeriod $dates,
+
         ...$args,
     ) {
         parent::__construct(...$args);
